@@ -1,0 +1,14 @@
+// do NOT modify, this file is automatically recreated on launch, any changes will be lost,
+// if you'd like to make a custom theme, please create a new file in the themes folder,
+// and you can use this as a schema. it will be automatically loaded on the next launch
+{
+  "name": "Catppuccin Latte",
+  "opacity": 0.9,
+  "background": "#eff1f5",
+  "title": "#e6e9ef",
+  "widget": "#ccd0da",
+  "hovered": "#bcc0cc",
+  "text": "#4c4f69",
+  "accent": "#8839ef",
+  "error": "#d20f39"
+}

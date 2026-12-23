@@ -1,0 +1,14 @@
+// do NOT modify, this file is automatically recreated on launch, any changes will be lost,
+// if you'd like to make a custom theme, please create a new file in the themes folder,
+// and you can use this as a schema. it will be automatically loaded on the next launch
+{
+  "name": "Catppuccin Macchiato",
+  "opacity": 0.9,
+  "background": "#24273a",
+  "title": "#1e2030",
+  "widget": "#363a4f",
+  "hovered": "#494d64",
+  "text": "#cad3f5",
+  "accent": "#c6a0f6",
+  "error": "#ed8796"
+}

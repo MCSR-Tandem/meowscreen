@@ -1,0 +1,14 @@
+// do NOT modify, this file is automatically recreated on launch, any changes will be lost,
+// if you'd like to make a custom theme, please create a new file in the themes folder,
+// and you can use this as a schema. it will be automatically loaded on the next launch
+{
+  "name": "Catppuccin Mocha",
+  "opacity": 0.9,
+  "background": "#1e1e2e",
+  "title": "#181825",
+  "widget": "#313244",
+  "hovered": "#45475a",
+  "text": "#cdd6f4",
+  "accent": "#cba6f7",
+  "error": "#f38ba8"
+}

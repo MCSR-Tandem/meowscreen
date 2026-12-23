@@ -1,4 +1,4 @@
-package com.mcsrtandem.meowscreen;
+package com.mcsrtandem.meowscreen.util;
 
 import blue.endless.jankson.Jankson;
 import blue.endless.jankson.JsonArray;
@@ -7,7 +7,11 @@ import blue.endless.jankson.JsonObject;
 import blue.endless.jankson.api.SyntaxError;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
+import com.mcsrtandem.meowscreen.mode.Mode;
+import com.mcsrtandem.meowscreen.ui.Theme;
+import com.mojang.blaze3d.platform.InputConstants;
 import lombok.Getter;
+import lombok.Setter;
 import lombok.extern.log4j.Log4j2;
 import net.fabricmc.loader.api.FabricLoader;
 
@@ -16,6 +20,8 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
+import java.util.Arrays;
+import java.util.List;
 
 @Log4j2
 @Getter
@@ -24,6 +30,21 @@ public class Config {
     private static final Gson GSON = new GsonBuilder().serializeNulls().create();
     private static final Path FILE = FabricLoader.getInstance().getConfigDir().resolve("meowscreen.json5");
 
+    @Setter
+    private String theme = Theme.getDefault().getFileName();
+
+    @Setter
+    private double sensitivity = 1;
+
+    @Setter
+    private boolean borderless;
+
+    private final List<Mode> modes = Arrays.asList(
+            new Mode("Thin", 384, 1, false),
+            new Mode("Wide", 1, 0.25, false),
+            new Mode("Eyezoom", 384, 16384, true),
+            new Mode("Preemptive", 384, 16384, false)
+    );
 
     public static Config load() {
         if (!Files.exists(FILE)) {
@@ -31,7 +52,13 @@ public class Config {
         }
 
         try {
-            return parse(readFile());
+            Config config = parse(readFile());
+            config.modes.forEach(mode -> InputConstants.getKey(mode.getKey()));
+            if (config.theme != null) {
+                return config;
+            }
+
+            log.error("{} has an unknown theme", FILE);
         } catch (IOException | SyntaxError | RuntimeException e) {
             log.error("Couldn't read {}", FILE, e);
         }
