@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "id": "meowscreen",
+  "version": "${version}",
+  "name": "Meowscreen",
+  "description": "uuh not sure yet",
+  "authors": [
+    "aryan (iMoltres)"
+  ],
+  "license": "GPL-3.0",
+  "icon": "assets/meowscreen/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "com.mcsrtandem.meowscreen.Meowscreen"
+    ]
+  },
+  "mixins": [
+    "meowscreen.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "~1.16.1",
+    "java": ">=8"
+  }
+}

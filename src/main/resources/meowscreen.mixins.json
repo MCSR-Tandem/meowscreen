@@ -1,0 +1,14 @@
+{
+  "required": true,
+  "package": "com.mcsrtandem.meowscreen.mixin",
+  "compatibilityLevel": "JAVA_8",
+  "client": [
+    "KeyboardHandlerMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "overwrites": {
+    "requireAnnotations": true
+  }
+}
