@@ -1,7 +1,8 @@
-package com.mcsrtandem.meowscreen.util;
+package com.mcsrtandem.meowscreen.input;
 
 import com.mcsrtandem.meowscreen.Meowscreen;
 import com.mcsrtandem.meowscreen.mode.Mode;
+import com.mcsrtandem.meowscreen.mode.Resizer;
 
 public class SensitivityScaler {
     private double multiplier = 1;
@@ -30,6 +31,7 @@ public class SensitivityScaler {
         double exact = movement * multiplier + remainder;
         double rounded = Math.rint(exact);
         remainder = exact - rounded;
+
         return rounded;
     }
 }

@@ -1,0 +1,11 @@
+// do NOT modify, this file is automatically recreated on launch, any changes will be lost,
+// if you'd like to make a custom crosshair, please create a new file in the crosshairs folder,
+// and you can use this as a schema. it will be automatically loaded on the next launch
+{
+  "name": "Cross and dot",
+  "length": 8,
+  "thickness": 2,
+  "gap": 3,
+  "dot": true,
+  "outline": true
+}

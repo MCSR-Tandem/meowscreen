@@ -2,6 +2,7 @@ package com.mcsrtandem.meowscreen.ui.widgets.buttons;
 
 import com.mcsrtandem.meowscreen.ui.Theme;
 import com.mojang.blaze3d.vertex.PoseStack;
+import lombok.Getter;
 import lombok.Setter;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
@@ -11,6 +12,7 @@ import net.minecraft.network.chat.TextComponent;
 public class FlatButton extends AbstractButton {
     private boolean clicked;
 
+    @Getter
     @Setter
     private boolean selected;
 
@@ -33,7 +35,9 @@ public class FlatButton extends AbstractButton {
     public void renderButton(PoseStack poseStack, int mouseX, int mouseY, float delta) {
         Theme theme = Theme.getCurrent();
         Font font = Minecraft.getInstance().font;
-        fill(poseStack, x, y, x + width, y + height, isHovered() || selected ? theme.getHovered() : theme.getWidget());
-        font.draw(poseStack, getMessage(), x + (float) (width - font.width(getMessage())) / 2, y + (float) (height - 8) / 2, theme.getText());
+        String text = font.plainSubstrByWidth(getMessage().getString(), width - 2);
+
+        fill(poseStack, x, y, x + width, y + height, selected ? theme.getAccent() : isHovered() ? theme.getHovered() : theme.getWidget());
+        font.draw(poseStack, text, x + (width - font.width(text)) / 2, y + (height - 8) / 2, selected ? theme.getBackground() | 0xFF000000 : theme.getText());
     }
 }

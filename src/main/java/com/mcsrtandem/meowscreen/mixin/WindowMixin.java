@@ -37,11 +37,13 @@ public abstract class WindowMixin {
     private void setMonitor(long window, long monitor, int newX, int newY, int newWidth, int newHeight, int refreshRate) {
         boolean borderless = monitor != 0 && Meowscreen.getConfig().isBorderless();
         GLFW.glfwSetWindowAttrib(window, GLFW.GLFW_AUTO_ICONIFY, borderless ? GLFW.GLFW_FALSE : GLFW.GLFW_TRUE);
+
         if (borderless && Platform.get() == Platform.LINUX) {
             GLFWVidMode desktopMode = GLFW.glfwGetVideoMode(monitor);
             width = desktopMode.width();
             height = desktopMode.height();
             GLFW.glfwSetWindowMonitor(window, monitor, x, y, width, height, desktopMode.refreshRate());
+
             return;
         }
 
@@ -51,6 +53,8 @@ public abstract class WindowMixin {
             return;
         }
 
+        // gpu drivers like taking the window on windows
+        // so we can turn this off to fix that i guess... kindof a hack
         if (Platform.get() == Platform.WINDOWS) {
             long handle = GLFWNativeWin32.glfwGetWin32Window(window);
             long style = User32.GetWindowLongPtr(handle, User32.GWL_STYLE) & ~User32.WS_POPUP;
@@ -61,6 +65,7 @@ public abstract class WindowMixin {
         int[] monitorY = new int[1];
         GLFW.glfwGetMonitorPos(monitor, monitorX, monitorY);
         GLFWVidMode videoMode = GLFW.glfwGetVideoMode(monitor);
+
         x = monitorX[0];
         y = monitorY[0];
         width = videoMode.width();

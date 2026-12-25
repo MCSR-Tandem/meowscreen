@@ -1,6 +1,6 @@
 package com.mcsrtandem.meowscreen.mixin;
 
-import com.mcsrtandem.meowscreen.util.TextInputTracker;
+import com.mcsrtandem.meowscreen.input.TextInputTracker;
 import net.minecraft.client.gui.components.EditBox;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;

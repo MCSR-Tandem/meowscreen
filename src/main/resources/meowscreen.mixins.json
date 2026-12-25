@@ -3,14 +3,14 @@
   "package": "com.mcsrtandem.meowscreen.mixin",
   "compatibilityLevel": "JAVA_8",
   "client": [
-	  "EditBoxMixin",
-	  "GameRendererMixin",
-	  "KeyboardHandlerMixin",
-	  "MinecraftMixin",
-	  "MouseHandlerMixin",
-	  "RenderTargetMixin",
-	  "WindowAccessor",
-	  "WindowMixin"
+    "EditBoxMixin",
+    "KeyboardHandlerMixin",
+    "MinecraftAccessor",
+    "MinecraftMixin",
+    "MouseHandlerMixin",
+    "RenderTargetMixin",
+    "WindowAccessor",
+    "WindowMixin"
   ],
   "injectors": {
     "defaultRequire": 1

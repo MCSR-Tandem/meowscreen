@@ -1,7 +1,7 @@
 package com.mcsrtandem.meowscreen.mixin;
 
-import com.mcsrtandem.meowscreen.mirror.MirrorRenderer;
-import com.mcsrtandem.meowscreen.util.Resizer;
+import com.mcsrtandem.meowscreen.mode.Resizer;
+import com.mcsrtandem.meowscreen.overlay.OverlayRenderer;
 import com.mojang.blaze3d.pipeline.RenderTarget;
 import com.mojang.blaze3d.platform.GlStateManager;
 import net.minecraft.client.Minecraft;
@@ -27,9 +27,9 @@ public abstract class RenderTargetMixin {
     }
 
     @Inject(method = "_blitToScreen", at = @At("TAIL"))
-    private void renderMirror(int width, int height, boolean toWindow, CallbackInfo ci) {
+    private void renderOverlays(int width, int height, boolean toWindow, CallbackInfo ci) {
         if (toWindow) {
-            MirrorRenderer.render((RenderTarget) (Object) this);
+            OverlayRenderer.render((RenderTarget) (Object) this);
         }
     }
 }

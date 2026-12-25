@@ -7,12 +7,11 @@ import lombok.Setter;
 @Getter
 @NoArgsConstructor
 public class Mode {
+    public static final String NORMAL = "Normal";
+
     private String name;
     private double width;
     private double height;
-
-    @Setter
-    private boolean mirror;
 
     @Setter
     private String key = "key.keyboard.unknown";
@@ -20,10 +19,9 @@ public class Mode {
     @Setter
     private Double sensitivity;
 
-    public Mode(String name, double width, double height, boolean mirror) {
+    public Mode(String name, double width, double height) {
         this.name = name;
         this.width = width;
         this.height = height;
-        this.mirror = mirror;
     }
 }

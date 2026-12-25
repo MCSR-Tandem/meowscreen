@@ -3,12 +3,13 @@
 // and you can use this as a schema. it will be automatically loaded on the next launch
 {
   "name": "Catppuccin Frappe",
-  "opacity": 0.9,
+  "opacity": 1,
   "background": "#303446",
   "title": "#292c3c",
   "widget": "#414559",
   "hovered": "#51576d",
   "text": "#c6d0f5",
   "accent": "#ca9ee6",
-  "error": "#e78284"
+  "error": "#e78284",
+  "comment": "#737994"
 }

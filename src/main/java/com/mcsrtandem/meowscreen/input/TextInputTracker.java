@@ -1,4 +1,4 @@
-package com.mcsrtandem.meowscreen.util;
+package com.mcsrtandem.meowscreen.input;
 
 import lombok.Setter;
 import net.minecraft.client.Minecraft;

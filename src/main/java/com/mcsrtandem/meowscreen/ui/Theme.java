@@ -1,33 +1,19 @@
 package com.mcsrtandem.meowscreen.ui;
 
-import blue.endless.jankson.Jankson;
 import blue.endless.jankson.JsonObject;
-import blue.endless.jankson.api.SyntaxError;
 import com.mcsrtandem.meowscreen.Meowscreen;
+import com.mcsrtandem.meowscreen.preset.Preset;
+import com.mcsrtandem.meowscreen.preset.PresetFolder;
 import lombok.Getter;
-import lombok.extern.log4j.Log4j2;
-import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.util.Mth;
 
-import java.io.IOException;
-import java.io.InputStream;
-import java.nio.file.DirectoryStream;
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.nio.file.StandardCopyOption;
-import java.util.*;
+import java.util.Map;
 
-@Log4j2
 @Getter
-public class Theme {
+public class Theme extends Preset {
     public static final String DEFAULT = "frappe";
-    private static final String EXTENSION = ".json5";
-    private static final Path FOLDER = FabricLoader.getInstance().getConfigDir().resolve("meowscreen").resolve("themes");
-    private static final List<Theme> THEMES = new ArrayList<>();
+    private static final PresetFolder<Theme> THEMES = new PresetFolder<>("themes", DEFAULT, Theme::new);
 
-
-    private final String fileName;
-    private final String name;
     private final double opacity;
     private final int background;
     private final int title;
@@ -36,112 +22,54 @@ public class Theme {
     private final int text;
     private final int accent;
     private final int error;
+    private final int comment;
 
     private Theme(String fileName, JsonObject json) {
-        this.fileName = fileName;
-
-        String name = json.get(String.class, "name");
-        this.name = name == null ? fileName : name;
+        super(fileName, json);
 
         this.opacity = Mth.clamp(json.getDouble("opacity", 0.9), 0, 1);
-        this.background = applyOpacity(parseColor(json, "background"));
-        this.title = applyOpacity(parseColor(json, "title"));
-        this.widget = parseColor(json, "widget");
-        this.hovered = parseColor(json, "hovered");
-        this.text = parseColor(json, "text");
-        this.accent = parseColor(json, "accent");
-        this.error = parseColor(json, "error");
+
+        this.background = applyOpacity(parseColour(json, "background"));
+        this.title = applyOpacity(parseColour(json, "title"));
+        this.widget = parseColour(json, "widget");
+        this.hovered = parseColour(json, "hovered");
+
+        this.text = parseColour(json, "text");
+        this.accent = parseColour(json, "accent");
+        this.error = parseColour(json, "error");
+        this.comment = json.containsKey("comment") ? parseColour(json, "comment") : mix(text, background);
     }
 
     public static Theme getCurrent() {
-        Theme theme = Theme.getFromFileName(Meowscreen.getConfig().getTheme());
-        return theme == null ? getDefault() : theme;
-    }
-
-    public static Theme getFromFileName(String fileName) {
-        for (Theme theme : THEMES) {
-            if (theme.getFileName().equals(fileName)) {
-                return theme;
-            }
-        }
-
-        return null;
+        return THEMES.get(Meowscreen.getConfig().getTheme());
     }
 
     public static Theme getDefault() {
-        return Theme.getFromFileName(DEFAULT);
+        return THEMES.getDefault();
     }
 
     public static Map<String, String> getNames() {
-        Map<String, String> names = new LinkedHashMap<>();
-        for (Theme theme : THEMES) {
-            names.put(theme.getFileName(), theme.getName());
-        }
-
-        return names;
+        return THEMES.getNames();
     }
 
     public static void load() {
-        THEMES.clear();
+        THEMES.load();
+    }
 
-        try {
-            loadDefaultThemes();
-
-            try (DirectoryStream<Path> files = Files.newDirectoryStream(FOLDER, "*" + EXTENSION)) {
-                for (Path file : files) {
-                    loadFile(file);
-                }
-            }
-        } catch (IOException e) {
-            log.error("Couldn't load themes from {}", FOLDER, e);
+    private static int parseColour(JsonObject json, String key) {
+        String colour = json.get(String.class, key);
+        if (colour == null) {
+            throw new IllegalArgumentException("Missing colour " + key);
         }
 
-        THEMES.sort(Comparator.comparing(Theme::getName));
+        return Integer.decode(colour) | 0xFF000000;
     }
 
-    private static void loadFile(Path file) {
-        try (InputStream stream = Files.newInputStream(file)) {
-            String fileName = file.getFileName().toString().replace(EXTENSION, "");
-            if (getFromFileName(fileName) == null) {
-                THEMES.add(read(fileName, stream));
-            }
-        } catch (IOException | SyntaxError | RuntimeException e) {
-            log.error("Couldn't read theme {}", file, e);
-        }
+    private static int mix(int first, int second) {
+        return 0xFF000000 | ((first & 0xFEFEFE) + (second & 0xFEFEFE)) / 2;
     }
 
-    private static void loadDefaultThemes() throws IOException {
-        // get all themes from jar
-        Path themes = FabricLoader.getInstance().getModContainer("meowscreen").get()
-                .findPath("assets/meowscreen/themes").get();
-
-        try (DirectoryStream<Path> files = Files.newDirectoryStream(themes)) {
-            for (Path file : files) {
-                loadFile(file);
-                try {
-                    Files.createDirectories(FOLDER);
-                    Files.copy(file, FOLDER.resolve(file.getFileName().toString()), StandardCopyOption.REPLACE_EXISTING);
-                } catch (IOException e) {
-                    log.error("Couldn't copy theme {}", file, e);
-                }
-            }
-        }
-    }
-
-    private static Theme read(String fileName, InputStream stream) throws IOException, SyntaxError {
-        return new Theme(fileName, Jankson.builder().build().load(stream));
-    }
-
-    private static int parseColor(JsonObject json, String key) {
-        String color = json.get(String.class, key);
-        if (color == null) {
-            throw new IllegalArgumentException("Missing color " + key);
-        }
-
-        return Integer.decode(color) | 0xFF000000;
-    }
-
-    private int applyOpacity(int color) {
-        return color & 0xFFFFFF | (int) Math.round(opacity * 255) << 24;
+    private int applyOpacity(int colour) {
+        return colour & 0xFFFFFF | (int) Math.round(opacity * 255) << 24;
     }
 }

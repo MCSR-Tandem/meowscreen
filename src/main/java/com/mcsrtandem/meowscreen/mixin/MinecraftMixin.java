@@ -1,7 +1,7 @@
 package com.mcsrtandem.meowscreen.mixin;
 
-import com.mcsrtandem.meowscreen.util.Resizer;
-import com.mcsrtandem.meowscreen.util.TextInputTracker;
+import com.mcsrtandem.meowscreen.input.TextInputTracker;
+import com.mcsrtandem.meowscreen.mode.Resizer;
 import com.mojang.blaze3d.platform.Window;
 import net.minecraft.client.Minecraft;
 import org.spongepowered.asm.mixin.Final;

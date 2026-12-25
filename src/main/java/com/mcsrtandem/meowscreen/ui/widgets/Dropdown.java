@@ -40,6 +40,7 @@ public class Dropdown extends AbstractButton {
         changed = false;
         values = new ArrayList<>(options.keySet());
         values.remove(this.value);
+
         return this.value;
     }
 
@@ -50,6 +51,7 @@ public class Dropdown extends AbstractButton {
     public boolean isOverList(double mouseX, double mouseY) {
         return open && mouseX >= x && mouseX < x + width && mouseY >= getListY() && mouseY < getListY() + getRows() * height;
     }
+
 
     private int getRows() {
         return Math.min(values.size(), MAX_ROWS);
@@ -65,6 +67,7 @@ public class Dropdown extends AbstractButton {
         value = newValue;
         changed = true;
     }
+
 
     @Override
     public void onPress() {
@@ -82,6 +85,7 @@ public class Dropdown extends AbstractButton {
             select(values.get(scroll + (int) (mouseY - getListY()) / height));
             close();
         }
+
         return true;
     }
 
@@ -97,16 +101,18 @@ public class Dropdown extends AbstractButton {
             List<String> all = new ArrayList<>(options.keySet());
             int index = all.indexOf(value) + (key == GLFW.GLFW_KEY_UP ? -1 : 1);
             select(all.get(Mth.clamp(index, 0, all.size() - 1)));
+
             return true;
         }
 
         return super.keyPressed(key, scanCode, modifiers);
     }
 
+
     @Override
     public void renderButton(PoseStack poseStack, int mouseX, int mouseY, float delta) {
         renderRow(poseStack, options.get(value), y, isHovered());
-        font.draw(poseStack, open ? "^" : "v", x + width - 8, y + (float) (height - 8) / 2, Theme.getCurrent().getText());
+        font.draw(poseStack, open ? "^" : "v", x + width - 8, y + (height - 8) / 2, Theme.getCurrent().getText());
     }
 
     public void renderList(PoseStack poseStack, int mouseX, int mouseY) {
@@ -120,6 +126,6 @@ public class Dropdown extends AbstractButton {
     private void renderRow(PoseStack poseStack, String text, int rowY, boolean hovered) {
         Theme theme = Theme.getCurrent();
         fill(poseStack, x, rowY, x + width, rowY + height, hovered ? theme.getHovered() : theme.getWidget());
-        font.draw(poseStack, font.plainSubstrByWidth(text, width - 6), x + 4, rowY + (float) (height - 8) / 2, theme.getText());
+        font.draw(poseStack, font.plainSubstrByWidth(text, width - 6), x + 4, rowY + (height - 8) / 2, theme.getText());
     }
 }

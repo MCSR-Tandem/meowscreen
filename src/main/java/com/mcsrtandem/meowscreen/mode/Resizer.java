@@ -1,8 +1,7 @@
-package com.mcsrtandem.meowscreen.util;
+package com.mcsrtandem.meowscreen.mode;
 
 import com.mcsrtandem.meowscreen.Meowscreen;
 import com.mcsrtandem.meowscreen.mixin.WindowAccessor;
-import com.mcsrtandem.meowscreen.mode.Mode;
 import com.mojang.blaze3d.platform.InputConstants;
 import com.mojang.blaze3d.platform.Window;
 import com.mojang.blaze3d.systems.RenderSystem;
@@ -36,6 +35,7 @@ public class Resizer {
         if (pending) {
             pending = false;
             Minecraft minecraft = Minecraft.getInstance();
+
             ((WindowAccessor) (Object) minecraft.getWindow()).callRefreshFramebufferSize();
             minecraft.resizeDisplay();
             RenderSystem.disableDepthTest();
@@ -51,11 +51,8 @@ public class Resizer {
         pending = true;
     }
 
-    public static void onInput(InputConstants.Key key) {
-        if (TextInputTracker.isTyping()) {
-            return;
-        }
 
+    public static void onInput(InputConstants.Key key) {
         for (Mode candidate : Meowscreen.getConfig().getModes()) {
             if (candidate.getKey().equals(key.getName())) {
                 setMode(candidate == mode ? null : candidate);
@@ -73,16 +70,27 @@ public class Resizer {
 
         WindowAccessor accessor = (WindowAccessor) (Object) window;
         accessor.callRefreshFramebufferSize();
+
         realWidth = window.getWidth();
         realHeight = window.getHeight();
+
         width = toPixels(mode.getWidth(), realWidth);
         height = toPixels(mode.getHeight(), realHeight);
+
         accessor.setFramebufferWidth(width);
         accessor.setFramebufferHeight(height);
     }
 
+
+    public static String getModeName() {
+        return mode == null ? Mode.NORMAL : mode.getName();
+    }
+
+    public static double toPixels(double size, double available) {
+        return size <= 1 ? size * available : size;
+    }
+
     private static int toPixels(double size, int realSize) {
-        double pixels = size <= 1 ? size * realSize : size;
-        return Mth.clamp((int) Math.round(pixels), 1, RenderSystem.maxSupportedTextureSize());
+        return Mth.clamp((int) Math.round(toPixels(size, (double) realSize)), 1, RenderSystem.maxSupportedTextureSize());
     }
 }

@@ -49,7 +49,8 @@ public class KeybindButton extends AbstractButton {
         Theme theme = Theme.getCurrent();
         Font font = Minecraft.getInstance().font;
         String text = listening ? "..." : InputConstants.getKey(key).getDisplayName().getString();
+
         fill(poseStack, x, y, x + width, y + height, isHovered() ? theme.getHovered() : theme.getWidget());
-        font.draw(poseStack, text, x + (float) (width - font.width(text)) / 2, y + (float) (height - 8) / 2, theme.getText());
+        font.draw(poseStack, text, x + (width - font.width(text)) / 2, y + (height - 8) / 2, theme.getText());
     }
 }

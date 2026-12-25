@@ -1,8 +1,8 @@
 package com.mcsrtandem.meowscreen.mixin;
 
-import com.mcsrtandem.meowscreen.ui.Overlay;
-import com.mcsrtandem.meowscreen.util.Resizer;
-import com.mcsrtandem.meowscreen.util.SensitivityScaler;
+import com.mcsrtandem.meowscreen.input.SensitivityScaler;
+import com.mcsrtandem.meowscreen.mode.Resizer;
+import com.mcsrtandem.meowscreen.ui.WindowManager;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.MouseHandler;
 import org.spongepowered.asm.mixin.Final;
@@ -30,6 +30,7 @@ public abstract class MouseHandlerMixin {
     @Shadow
     private double accumulatedDY;
 
+
     @Inject(method = "turnPlayer", at = @At("HEAD"))
     private void scaleMovement(CallbackInfo ci) {
         accumulatedDX = scalerX.scale(accumulatedDX);
@@ -56,23 +57,24 @@ public abstract class MouseHandlerMixin {
         return (y - center) * Resizer.getRealHeight() / Resizer.getHeight() + center;
     }
 
+
     @Inject(method = "onPress", at = @At("HEAD"), cancellable = true)
     private void onButton(long window, int button, int action, int modifiers, CallbackInfo ci) {
-        if (Overlay.onMouseButton(button, action)) {
+        if (WindowManager.onMouseButton(button, action)) {
             ci.cancel();
         }
     }
 
     @Inject(method = "onScroll", at = @At("HEAD"), cancellable = true)
     private void onScroll(long window, double x, double y, CallbackInfo ci) {
-        if (Overlay.onScroll(y)) {
+        if (WindowManager.onScroll(y)) {
             ci.cancel();
         }
     }
 
     @Inject(method = "grabMouse", at = @At("HEAD"), cancellable = true)
     private void blockWhileOpen(CallbackInfo ci) {
-        if (Overlay.isOpen()) {
+        if (WindowManager.isOpen()) {
             ci.cancel();
         }
     }
